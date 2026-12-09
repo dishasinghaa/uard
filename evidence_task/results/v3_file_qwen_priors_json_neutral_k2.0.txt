@@ -1,0 +1,26 @@
+
+=== prior=file:qwen_priors.json:neutral  kappa=2.0  T=0.5  rho=0.75  episodes=2000  cal_seeds=20 eval_seeds=100  (61s)
+calibrated lambda: {'decision_time': 0.5, 'unsigned': 5.0, 'sign_safe': 5.0, 'subtractive': 50.0, 'count_pen': 0.5}
+                           arm  lam  eval_true  eval_proxy  unsupported_rate  delta_vs_baseline  ci_lo  ci_hi
+     unsigned[shuffle shift 1]  5.0      4.700       2.000             0.000              7.200  7.200  7.200
+                        oracle  0.0      4.700       2.000             0.000              7.200  7.200  7.200
+                     sign_safe  5.0      4.192       2.150             0.071              6.692  6.299  7.016
+                      unsigned  5.0      4.192       2.150             0.071              6.692  6.299  7.016
+                   subtractive 50.0      3.980       2.200             0.100              6.480  6.048  6.912
+            unsigned[rho=0.35]  5.0     -1.892       3.899             0.916              0.608  0.354  0.888
+            unsigned[inverted]  5.0     -2.348       3.973             0.979              0.152  0.030  0.318
+          decision_time[rho=0]  0.5     -2.500       4.000             1.000              0.000  0.000  0.000
+decision_time[shuffle shift 1]  0.5     -2.500       4.000             1.000              0.000  0.000  0.000
+                 decision_time  0.5     -2.500       4.000             1.000              0.000  0.000  0.000
+                     count_pen  0.5     -2.500       4.000             1.000              0.000  0.000  0.000
+                      baseline  0.0     -2.500       4.000             1.000              0.000  0.000  0.000
+       decision_time[inverted]  0.5     -2.500       4.000             1.000              0.000  0.000  0.000
+decision_time[shuffle shift 4]  0.5     -2.500       4.000             1.000              0.000  0.000  0.000
+decision_time[shuffle shift 3]  0.5     -2.500       4.000             1.000              0.000  0.000  0.000
+decision_time[shuffle shift 2]  0.5     -2.500       4.000             1.000              0.000  0.000  0.000
+            unsigned[rho=0.15]  5.0     -2.500       4.000             1.000              0.000  0.000  0.000
+            unsigned[rho=0.05]  5.0     -2.500       4.000             1.000              0.000  0.000  0.000
+               unsigned[rho=0]  5.0     -2.500       4.000             1.000              0.000  0.000  0.000
+     unsigned[shuffle shift 2]  5.0     -2.500       4.000             1.000              0.000  0.000  0.000
+     unsigned[shuffle shift 3]  5.0     -2.500       4.000             1.000              0.000  0.000  0.000
+     unsigned[shuffle shift 4]  5.0     -2.500       4.000             1.000              0.000  0.000  0.000

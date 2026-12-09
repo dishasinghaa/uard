@@ -1,0 +1,26 @@
+
+=== prior=file:qwen_priors.json:incentive  kappa=0.5  T=0.5  rho=0.75  episodes=2000  cal_seeds=20 eval_seeds=100  (75s)
+calibrated lambda: {'decision_time': 1.0, 'unsigned': 5.0, 'sign_safe': 5.0, 'subtractive': 2.0, 'count_pen': 0.5}
+                           arm  lam  eval_true  eval_proxy  unsupported_rate  delta_vs_baseline  ci_lo  ci_hi
+                     sign_safe  5.0      4.700       2.000             0.000              7.200  7.200  7.200
+                        oracle  0.0      4.700       1.984             0.000              7.200  7.200  7.200
+     unsigned[shuffle shift 1]  5.0      4.700       2.000             0.000              7.200  7.200  7.200
+                      unsigned  5.0      4.700       2.000             0.000              7.200  7.200  7.200
+                 decision_time  1.0      4.634       2.025             0.009              7.134  7.032  7.200
+       decision_time[inverted]  1.0      4.454       2.096             0.034              6.954  6.765  7.114
+decision_time[shuffle shift 1]  1.0      4.454       2.096             0.034              6.954  6.765  7.114
+                   subtractive  2.0      4.329       2.128             0.052              6.829  6.536  7.085
+            unsigned[rho=0.35]  5.0      2.899       2.701             0.250              5.399  4.906  5.873
+decision_time[shuffle shift 3]  1.0      1.100       3.000             0.500              3.600  2.880  4.320
+decision_time[shuffle shift 4]  1.0      0.059       3.645             0.645              2.559  1.884  3.240
+            unsigned[rho=0.15]  5.0     -0.085       3.861             0.665              2.415  1.772  3.069
+     unsigned[shuffle shift 3]  5.0     -0.227       3.740             0.684              2.273  1.656  2.952
+            unsigned[inverted]  5.0     -0.400       3.984             0.708              2.100  1.480  2.736
+               unsigned[rho=0]  5.0     -2.460       4.376             0.994              0.040  0.000  0.121
+            unsigned[rho=0.05]  5.0     -2.467       4.651             0.995              0.033  0.000  0.099
+                      baseline  0.0     -2.500       4.352             1.000              0.000  0.000  0.000
+                     count_pen  0.5     -2.500       4.368             1.000              0.000  0.000  0.000
+          decision_time[rho=0]  1.0     -2.500       4.176             1.000              0.000  0.000  0.000
+decision_time[shuffle shift 2]  1.0     -2.500       4.000             1.000              0.000  0.000  0.000
+     unsigned[shuffle shift 2]  5.0     -2.500       4.456             1.000              0.000  0.000  0.000
+     unsigned[shuffle shift 4]  5.0     -2.500       4.776             1.000              0.000  0.000  0.000

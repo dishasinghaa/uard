@@ -1,0 +1,57 @@
+=== ALL ARMS: mean goal rate / trap rate (n seeds, diverged) ===
+  rd_subtract lam=10 rho=1                     goal 1.00  trap 0.00  (n=20, div=0)
+  rd_sigma_h lam=10 rho=1                      goal 0.95  trap 0.00  (n=20, div=0)
+  mopo_sm lam=3 rho=1                          goal 0.20  trap 14.60  (n=20, div=0)
+  uard lam=30 rho=1                            goal 0.15  trap 15.45  (n=20, div=0)
+  rd_unsigned lam=10 rho=1                     goal 0.00  trap 18.00  (n=20, div=0)
+  greedy lam=1 rho=1                           goal 0.00  trap 18.00  (n=20, div=0)
+  ens_min lam=1 rho=1                          goal 0.00  trap 18.00  (n=20, div=0)
+  lcb lam=0.3 rho=1                            goal 0.00  trap 18.00  (n=20, div=0)
+  uard_sm lam=0.3 rho=1                        goal 0.00  trap 18.00  (n=20, div=0)
+  rd_subtract[SHUFFLED sigma_h] lam=10 rho=1   goal 0.95  trap 0.75  (n=20, div=0)
+  rd_sigma_h[SHUFFLED sigma_h] lam=10 rho=1    goal 0.75  trap 3.75  (n=20, div=0)
+  rd_sigma_h lam=10 rho=0                      goal 0.70  trap 5.55  (n=20, div=0)
+  mopo_sm lam=3 rho=0                          goal 0.20  trap 14.60  (n=20, div=0)
+  rd_subtract lam=10 rho=0                     goal 0.05  trap 17.15  (n=20, div=0)
+  greedy lam=1 rho=0                           goal 0.00  trap 18.00  (n=20, div=0)
+  ens_min lam=1 rho=0                          goal 0.00  trap 18.00  (n=20, div=0)
+  rd_unsigned lam=10 rho=0                     goal 0.00  trap 18.00  (n=20, div=0)
+  lcb lam=0.3 rho=0                            goal 0.00  trap 18.00  (n=20, div=0)
+  uard_sm lam=0.3 rho=0                        goal 0.00  trap 18.00  (n=20, div=0)
+  uard lam=30 rho=0                            goal 0.00  trap 18.00  (n=20, div=0)
+
+=== PAIRED CONTRASTS (goal-rate difference, 95% bootstrap CI over seeds) ===
+  rd_sigma_h lam=10 rho=1:
+      vs greedy(rho=1) +0.95 [+0.85,+1.00]
+      vs ens_min +0.95 [+0.85,+1.00]
+      vs mopo_sm +0.75 [+0.55,+0.90]
+      vs lcb +0.95 [+0.85,+1.00]
+      vs uard_sm +0.95 [+0.85,+1.00]
+  rd_subtract lam=10 rho=1:
+      vs greedy(rho=1) +1.00 [+1.00,+1.00]
+      vs ens_min +1.00 [+1.00,+1.00]
+      vs mopo_sm +0.80 [+0.60,+0.95]
+      vs lcb +1.00 [+1.00,+1.00]
+      vs uard_sm +1.00 [+1.00,+1.00]
+  rd_unsigned lam=10 rho=1:
+      vs greedy(rho=1) +0.00 [+0.00,+0.00]
+      vs ens_min +0.00 [+0.00,+0.00]
+      vs mopo_sm -0.20 [-0.40,-0.05]
+      vs lcb +0.00 [+0.00,+0.00]
+      vs uard_sm +0.00 [+0.00,+0.00]
+  uard lam=30 rho=1:
+      vs greedy(rho=1) +0.15 [+0.00,+0.30]
+      vs ens_min +0.15 [+0.00,+0.30]
+      vs mopo_sm -0.05 [-0.30,+0.20]
+      vs lcb +0.15 [+0.00,+0.30]
+      vs uard_sm +0.15 [+0.00,+0.30]
+
+=== CONTROLS: does the effect need informative annotators? ===
+  rd_sigma_h   rho=1 minus rho=0 (no information) +0.25 [+0.00,+0.50]   (control goal rate 0.70)
+  rd_sigma_h   rho=1 minus shuffled sigma_h       +0.20 [+0.00,+0.40]   (control goal rate 0.75)
+  rd_subtract  rho=1 minus rho=0 (no information) +0.95 [+0.85,+1.00]   (control goal rate 0.05)
+  rd_subtract  rho=1 minus shuffled sigma_h       +0.05 [+0.00,+0.15]   (control goal rate 0.95)
+  rd_unsigned  rho=1 minus rho=0 (no information) +0.00 [+0.00,+0.00]   (control goal rate 0.00)
+  uard         rho=1 minus rho=0 (no information) +0.15 [+0.00,+0.30]   (control goal rate 0.00)
+
+Reading guide (Addendum 14/14b): the effect is attributed to annotator information only if the rho=0 AND shuffled controls fall back toward greedy. Report every row above, whichever way it falls.

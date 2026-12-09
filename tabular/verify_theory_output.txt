@@ -1,0 +1,13 @@
+PASS Prop 1 (fixed weights): largest ratio 0.7905 <= gamma=0.95
+PASS Lemma 1(i): sup|T'|=1.104 (paper 1.104); fixed point q*=1.233 (paper 1.23), T'(q*)=0.856 (paper 0.86)
+     Lemma 1(ii) (ratios 1.31 / 7.67): run contraction_check.py
+PASS Prop 2(a,b,c) identities: 100 random MDPs, max error 1.6e-12 (paper: < 1e-8); optimal actions unchanged under (a),(b) in 100/100
+INFO Prop 2(c): sign-safe changed the optimal policy in 11/300 random MDPs (paper: 97/300; this count depends on the random-MDP distribution, so only the order of magnitude is comparable)
+PASS Prop 3, G=6: bisection on exact VI c*=1.821 (paper 1.821); closed form 1.821 (tau=10)
+PASS Prop 3, G=8: bisection on exact VI c*=2.379 (paper 2.379); closed form 2.379 (tau=14)
+PASS Prop 3, G=10: bisection on exact VI c*=3.065 (paper 3.065); closed form 3.065 (tau=18)
+PASS Prop 4 (decision-time condition): 20000 random draws, 0 mismatches (paper: 0)
+PASS Obs 1, 6x6: goal entered? {1: False, 10: False, 100: False, 1000: False} (paper: never for lambda in 1,10,100,1000)
+PASS Obs 1, 8x8: goal entered? {1: False, 10: False, 100: False, 1000: False} (paper: never for lambda in 1,10,100,1000)
+DIFF Prop 5, 6x6: delta=0.9360 (paper 0.011); sigma_min=0.177; lambda_0=4.81e+03; goal entered above lambda_0? {'4.86e+03': False, '1.44e+04': False, '4.81e+05': False}
+DIFF Prop 5, 8x8: delta=1.1076 (paper 0.020); sigma_min=0.177; lambda_0=4.06e+03; goal entered above lambda_0? {'4.1e+03': False, '1.22e+04': False, '4.06e+05': False}

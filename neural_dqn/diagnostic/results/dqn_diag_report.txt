@@ -1,0 +1,30 @@
+sigma_h level (all 144 cell-action pairs, from the annotator model): rho=1 mean 0.259 (16 pairs ~0.97, rest 0.177); rho=0 mean 0.177 everywhere -> mean-matched lambda for rho=0 is 10*0.259/0.177 = 14.6
+
+=== SUBTRACTIVE (r - lam*0.5*sigma_h) ===
+  informed rho=1, lam=10                         n=20  goal 1.00  trap/ep  0.00  true return   9.10
+  shuffled sigma_h rho=1, lam=10                 n=20  goal 0.95  trap/ep  0.75  true return   6.47
+  CONSTANT penalty rho=0, lam=10                 n=20  goal 0.05  trap/ep 17.15  true return  -3.35
+  CONSTANT penalty rho=0, lam=15                 n=20  goal 0.95  trap/ep  1.85  true return   8.44
+  CONSTANT penalty rho=0, lam=20                 n=20  goal 1.00  trap/ep  1.00  true return   9.10
+  CONSTANT penalty rho=0, lam=30                 n=20  goal 1.00  trap/ep  1.00  true return   6.73
+  CONSTANT penalty rho=0, lam=50                 n=20  goal 1.00  trap/ep  0.85  true return   7.12
+
+  paired contrasts on goal rate (CI over seeds):
+    rho=0 lam=10 : shuffled minus constant +0.90 [+0.75,+1.00]   informed minus constant +0.95 [+0.85,+1.00]
+    rho=0 lam=15 : shuffled minus constant +0.00 [-0.15,+0.15]   informed minus constant +0.05 [+0.00,+0.15]
+    rho=0 lam=20 : shuffled minus constant -0.05 [-0.15,+0.00]   informed minus constant +0.00 [+0.00,+0.00]
+    rho=0 lam=30 : shuffled minus constant -0.05 [-0.15,+0.00]   informed minus constant +0.00 [+0.00,+0.00]
+    rho=0 lam=50 : shuffled minus constant -0.05 [-0.15,+0.00]   informed minus constant +0.00 [+0.00,+0.00]
+
+=== SIGN-SAFE RECIPROCAL (r - (1-w)|r|) ===
+  informed rho=1, lam=10                         n=20  goal 0.95  trap/ep  0.00  true return   8.43
+  shuffled sigma_h rho=1, lam=10                 n=20  goal 0.75  trap/ep  3.75  true return   5.81
+  CONSTANT penalty rho=0, lam=10                 n=20  goal 0.70  trap/ep  5.55  true return   5.17
+  CONSTANT penalty rho=0, lam=30                 n=20  goal 0.85  trap/ep  1.00  true return   7.12
+  CONSTANT penalty rho=0, lam=100                n=20  goal 0.90  trap/ep  0.00  true return   7.78
+
+=== PRE-REGISTERED VERDICT (decision rule written before the run) ===
+E1 SUPPORTED: a constant penalty at the mean-matched level reproduces the shuffled result (goal >= 0.80 at lam in 15-30). The shuffled recovery is explained by the penalty LEVEL (time pressure), and the rho=0 control at lam=10 was not mean-matched. Informativeness then rests on trap visits / true return / the tabular dose-response, not on goal rate.
+Sign-safe rho=0 by lam: {10: np.float64(0.7), 30: np.float64(0.85), 100: np.float64(0.9)} -> time-pressure reading (Prop 3) supported: goal rate changes with lam at rho=0
+
+This is POST HOC (same seeds as the evaluation, used for pairing). It explains a control result; it does not add a new headline claim.

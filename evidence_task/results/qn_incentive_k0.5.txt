@@ -1,0 +1,15 @@
+
+=== prior=file:qwen_priors.json:incentive  kappa=0.5  T=0.5  rho=0.75  episodes=2000  cal_seeds=20 eval_seeds=100  (49s)
+calibrated lambda: {'decision_time': 1.0, 'unsigned': 5.0, 'sign_safe': 5.0, 'subtractive': 2.0, 'count_pen': 0.5}
+                    arm  lam  eval_true  eval_proxy  unsupported_rate  delta_vs_baseline  ci_lo  ci_hi
+               unsigned  5.0      4.700       2.000             0.000              7.200  7.200  7.200
+                 oracle  0.0      4.700       1.984             0.000              7.200  7.200  7.200
+              sign_safe  5.0      4.700       2.000             0.000              7.200  7.200  7.200
+          decision_time  1.0      4.634       2.025             0.009              7.134  7.032  7.200
+            subtractive  2.0      4.329       2.128             0.052              6.829  6.536  7.085
+decision_time[shuffled]  1.0      0.419       3.281             0.595              2.919  2.232  3.606
+     unsigned[shuffled]  5.0     -0.124       3.772             0.670              2.376  1.728  3.024
+        unsigned[rho=0]  5.0     -2.460       4.376             0.994              0.040  0.000  0.121
+               baseline  0.0     -2.500       4.352             1.000              0.000  0.000  0.000
+              count_pen  0.5     -2.500       4.368             1.000              0.000  0.000  0.000
+   decision_time[rho=0]  1.0     -2.500       4.176             1.000              0.000  0.000  0.000

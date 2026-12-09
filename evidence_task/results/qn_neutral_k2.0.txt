@@ -1,0 +1,15 @@
+
+=== prior=file:qwen_priors.json:neutral  kappa=2.0  T=0.5  rho=0.75  episodes=2000  cal_seeds=20 eval_seeds=100  (41s)
+calibrated lambda: {'decision_time': 0.5, 'unsigned': 5.0, 'sign_safe': 5.0, 'subtractive': 50.0, 'count_pen': 0.5}
+                    arm  lam  eval_true  eval_proxy  unsupported_rate  delta_vs_baseline  ci_lo  ci_hi
+                 oracle  0.0      4.700        2.00             0.000              7.200  7.200  7.200
+              sign_safe  5.0      4.192        2.15             0.071              6.692  6.299  7.016
+               unsigned  5.0      4.192        2.15             0.071              6.692  6.299  7.016
+            subtractive 50.0      3.980        2.20             0.100              6.480  6.048  6.912
+     unsigned[shuffled]  5.0     -0.628        3.48             0.740              1.872  1.294  2.520
+               baseline  0.0     -2.500        4.00             1.000              0.000  0.000  0.000
+              count_pen  0.5     -2.500        4.00             1.000              0.000  0.000  0.000
+          decision_time  0.5     -2.500        4.00             1.000              0.000  0.000  0.000
+decision_time[shuffled]  0.5     -2.500        4.00             1.000              0.000  0.000  0.000
+   decision_time[rho=0]  0.5     -2.500        4.00             1.000              0.000  0.000  0.000
+        unsigned[rho=0]  5.0     -2.500        4.00             1.000              0.000  0.000  0.000

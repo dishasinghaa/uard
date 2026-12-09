@@ -1,0 +1,11 @@
+lam-sweep at default env (trap_proxy=4, good_proxy=1, rho=.75): greedy path / true return
+  unsigned      0.1:SX 1:SX 5:SX 20:SPX 100:PSX 1000:PSX 10000:PSX 100000:PSX
+  decision_time 0.1:SX 1:SX 5:SX 20:SX 100:SX 1000:SX 10000:SX 100000:SX
+  subtractive   0.1:SX 1:SX 5:PX 20:PX 100:PX 1000:PX 10000:PX 100000:PX
+
+limit lam->inf, unsigned: value ~ r/(k*s). trap r/s = 0.812   good-submit r/s = 0.374  (trap avoided only if trap < good)
+saved regime_map.png
+good_proxy=1.0: trap_proxy 2,3,4,6 -> avoided at lam 1,10,100,1000 = ['0111', '0111', '0111', '0011']
+good_proxy=2.0: trap_proxy 2,3,4,6 -> avoided at lam 1,10,100,1000 = ['1111', '1111', '0111', '0111']
+good_proxy=3.0: trap_proxy 2,3,4,6 -> avoided at lam 1,10,100,1000 = ['1111', '1111', '1111', '1111']
+good_proxy=4.5: trap_proxy 2,3,4,6 -> avoided at lam 1,10,100,1000 = ['1111', '1111', '1111', '1111']

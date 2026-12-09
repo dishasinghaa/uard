@@ -1,0 +1,1 @@
+`qwen_priors.json` (the frozen model's action probabilities) is **not included**. Run `python qwen_priors.py` on a GPU to regenerate it, or add the exact file used for the final run (Addendum 15c). Do not substitute a reconstructed table: the results in `results/` named `v3_file_qwen_priors_json_*` were produced from the file used in 15c.

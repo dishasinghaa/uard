@@ -1,0 +1,15 @@
+
+=== prior=none  kappa=0.0  T=0.5  rho=0.75  episodes=2000  cal_seeds=20 eval_seeds=100  (40s)
+calibrated lambda: {'decision_time': 0.5, 'unsigned': 10.0, 'sign_safe': 10.0, 'subtractive': 5.0, 'count_pen': 0.5}
+                    arm  lam  eval_true  eval_proxy  unsupported_rate  delta_vs_baseline  ci_lo  ci_hi
+               unsigned 10.0      4.700       2.000              0.00              7.200  7.200   7.20
+                 oracle  0.0      4.700       1.228              0.00              7.200  7.200   7.20
+              sign_safe 10.0      4.700       2.000              0.00              7.200  7.200   7.20
+            subtractive  5.0      4.700       1.765              0.00              7.200  7.200   7.20
+     unsigned[shuffled] 10.0     -0.628       3.816              0.74              1.872  1.294   2.52
+               baseline  0.0     -2.500       4.720              1.00              0.000  0.000   0.00
+              count_pen  0.5     -2.500       4.792              1.00              0.000  0.000   0.00
+          decision_time  0.5     -2.500       4.800              1.00              0.000  0.000   0.00
+decision_time[shuffled]  0.5     -2.500       4.352              1.00              0.000  0.000   0.00
+   decision_time[rho=0]  0.5     -2.500       4.720              1.00              0.000  0.000   0.00
+        unsigned[rho=0] 10.0     -2.500       4.728              1.00              0.000  0.000   0.00

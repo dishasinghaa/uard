@@ -1,0 +1,11 @@
+sigma_m sup-norm Lipschitz: empirical max 0.934  vs bound sqrt(N/(N-1)) = 1.118
+sufficient condition  gamma + lam*alpha*sqrt(N/(N-1))*||R|| = 0.95 + 10.76 = 11.71   (needs < 1)
+random pairs: largest observed ratio ||TQ1-TQ2||/||Q1-Q2|| = 1.310
+after adversarial local search: largest ratio = 7.673   (> 1)
+frozen-weight operator, ratio on random pairs (should be <= gamma=0.95): 0.665
+mu=+4.0  U=0.0  J=+4.000
+mu=+4.0  U=0.5  J=+2.000
+mu=+4.0  U=2.0  J=+0.800
+mu=-4.0  U=0.0  J=-4.000
+mu=-4.0  U=0.5  J=-2.000
+mu=-4.0  U=2.0  J=-0.800

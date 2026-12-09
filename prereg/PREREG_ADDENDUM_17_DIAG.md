@@ -1,0 +1,6 @@
+# Addendum 17 (post hoc, written 7 Dec 2026, before the runs): why does shuffled-sigma_h subtractive still work?
+Observation (evaluation, seeds 8001-8020): subtractive rho=1 1.00; rho=0 control 0.05; shuffled control 0.95. Sign-safe: rho=0 0.70, shuffled 0.75.
+Flaw found in my own control design: rho=0 is NOT mean-matched. Mean sigma_h over the 144 (cell,action) pairs is 0.259 at rho=1 (16 pairs ~0.97, the rest 0.177) and 0.177 at rho=0. At fixed lambda=10 the rho=0 arm therefore pays a smaller average per-step cost (lam*beta*sigma_h = 0.89 vs 1.30). The shuffle keeps the rho=1 marginal (mean 0.259), the rho=0 arm does not.
+E1: the shuffled recovery is a penalty-LEVEL (time-pressure) effect. Test: rho=0 constant penalty at lambda 15, 20, 30, 50 (mean-matched lambda = 14.6), subtractive; and sign-safe rho=0 at lambda 30, 100. Same seeds 8001-8020 (paired with stored arms). 120 runs.
+Rule: E1 supported if subtractive rho=0 reaches goal >= 0.80 at any lambda in {15,20,30}; not supported if <= 0.30 at every lambda up to 50 (recovery then stays unexplained); else partial.
+Consequence if E1 supported: report that the rho=0 control was not mean-matched, that a constant penalty at the matched level reproduces the goal rate, and that informativeness is carried by trap visits / true return / tabular dose-response, not by goal rate. Post hoc; adds no headline claim.
